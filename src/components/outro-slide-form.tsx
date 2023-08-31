@@ -12,69 +12,68 @@ import {
 import { Input } from "@/components/ui/input";
 
 import { Textarea } from "@/components/ui/textarea";
-import { DocumentSchema } from "@/lib/validation/document-schema";
 import { DocumentFormReturn } from "@/lib/document-form-types";
 
-export function OutroSlideForm() {
-  const form: DocumentFormReturn = useFormContext();
-
+export function OutroSlideForm({
+  currentSlide,
+  form,
+}: {
+  currentSlide: number;
+  form: DocumentFormReturn;
+}) {
   return (
-    <Form {...form}>
-      <form>
-        <div className="space-y-6 w-full">
-          <FormField
-            control={form.control}
-            name={`outro.title`}
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Title</FormLabel>
-                <FormControl>
-                  <Input
-                    placeholder="Your super cool title"
-                    className=""
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name={`outro.subtitle`}
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Subtitle</FormLabel>
-                <FormControl>
-                  <Input
-                    placeholder="Subtitle for more clarity"
-                    className=""
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name={`outro.description`}
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Description</FormLabel>
-                <FormControl>
-                  <Textarea
-                    placeholder="Tell us a little bit about yourself"
-                    className="resize-none"
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-      </form>
-    </Form>
+    <div className="space-y-6 w-full">
+      <FormField
+        control={form.control}
+        name={`slides.${currentSlide}.title`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>Title</FormLabel>
+            <FormControl>
+              <Input
+                placeholder="Your super cool title"
+                className=""
+                {...field}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+      <FormField
+        control={form.control}
+        name={`slides.${currentSlide}.subtitle`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>Subtitle</FormLabel>
+            <FormControl>
+              <Input
+                placeholder="Subtitle for more clarity"
+                className=""
+                {...field}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+      <FormField
+        control={form.control}
+        name={`slides.${currentSlide}.description`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>Description</FormLabel>
+            <FormControl>
+              <Textarea
+                placeholder="Tell us a little bit about yourself"
+                className="resize-none"
+                {...field}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+    </div>
   );
 }
