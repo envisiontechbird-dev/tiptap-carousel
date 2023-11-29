@@ -1,26 +1,34 @@
 import React from "react";
 import { cn } from "@/lib/utils";
+import { usePagerContext } from "@/lib/providers/pager-context";
+import { getSlideNumber } from "@/lib/field-path";
+import { useSelection } from "@/lib/hooks/use-selection";
+import { useSelectionContext } from "@/lib/providers/selection-context";
 
 export function PageLayout({
-  size,
-  handleClick,
   children,
+  fieldName,
   className,
 }: {
-  size: { width: number; height: number };
-  handleClick?: React.MouseEventHandler<HTMLDivElement> | undefined;
   children: React.ReactNode;
+  fieldName: string;
   className?: string;
 }) {
+  const { setCurrentPage } = usePagerContext();
+  const { setCurrentSelection } = useSelectionContext();
+  const pageNumber = getSlideNumber(fieldName);
+
   return (
     <div
-      className={cn("overflow-clip relative", className)}
-      onClick={handleClick}
-      style={{
-        width: `${size.width}px`,
-        height: `${size.height}px`,
-        minWidth: `${size.width}px`,
-        minHeight: `${size.height}px`,
+      className={cn(
+        "flex flex-col justify-center grow gap-2 items-stretch",
+        className
+      )}
+      onClick={(event) => {
+        console.log("clicking layout");
+        setCurrentPage(pageNumber);
+        setCurrentSelection(fieldName, event);
+        event.stopPropagation();
       }}
     >
       {children}
