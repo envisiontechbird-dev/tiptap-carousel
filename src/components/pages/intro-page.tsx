@@ -17,6 +17,7 @@ import { Description2 } from "@/components/elements/description2";
 import { SlideFieldPath, TextFieldPath } from "@/lib/document-form-types";
 import { PageFrame } from "@/components/pages/page-frame";
 import { PageLayout } from "@/components/pages/page-layout";
+import { AddElement } from "@/components/pages/add-element";
 
 export function IntroPage({
   index,
@@ -48,6 +49,7 @@ export function IntroPage({
           <Description2
             fieldName={(fieldName + ".description") as TextFieldPath}
           />
+          <AddElement fieldName={fieldName} />
         </PageLayout>
         <Footer number={index + 1} config={config} />
       </PageFrame>
