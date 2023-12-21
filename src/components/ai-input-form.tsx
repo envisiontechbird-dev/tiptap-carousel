@@ -41,7 +41,9 @@ export function AIInputForm() {
   async function onSubmit(data: z.infer<typeof FormSchema>) {
     console.log({ data });
     setIsLoading(true);
-    const generatedSlides = await generateCarouselSlides(data.prompt);
+    const generatedSlides = await generateCarouselSlides(
+      `A carousel with about "${data.prompt}"`
+    );
     if (generatedSlides) {
       setValue("slides", generatedSlides);
       // TODO Fix toast not working
